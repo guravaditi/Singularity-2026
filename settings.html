@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - AXIS</title>
+    <meta name="description" content="Customize your AXIS experience">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <div id="navigation"></div>
+
+    <!-- Main Content -->
+    <main class="page">
+        <div class="container">
+
+            <div style="max-width: 800px; margin: 0 auto;">
+
+                <h1 class="mb-xl text-center fade-in">Settings</h1>
+
+                <!-- APPEARANCE SECTION -->
+                <div class="glass-card mb-lg fade-in">
+                    <h2 class="mb-lg">⚡ Appearance</h2>
+
+                    <div class="form-group">
+                        <label>Theme</label>
+                        <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                            <button class="btn btn-secondary theme-select" data-theme="dark" style="flex: 1;">🌙 Dark
+                                Mode</button>
+                            <button class="btn btn-secondary theme-select" data-theme="light" style="flex: 1;">☀️ Light
+                                Mode</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Accent Color</label>
+                        <div style="display: flex; gap: 1rem; margin-top: 0.5rem; flex-wrap: wrap;">
+                            <div class="accent-select" data-color="cyan"
+                                style="background: linear-gradient(135deg, #06b6d4, #0ea5e9); width: 60px; height: 60px; border-radius: var(--radius-md); cursor: pointer; border: 3px solid transparent; transition: all 0.2s;">
+                            </div>
+                            <div class="accent-select" data-color="blue"
+                                style="background: linear-gradient(135deg, #0ea5e9, #3b82f6); width: 60px; height: 60px; border-radius: var(--radius-md); cursor: pointer; border: 3px solid transparent; transition: all 0.2s;">
+                            </div>
+                            <div class="accent-select" data-color="violet"
+                                style="background: linear-gradient(135deg, #8b5cf6, #a78bfa); width: 60px; height: 60px; border-radius: var(--radius-md); cursor: pointer; border: 3px solid transparent; transition: all 0.2s;">
+                            </div>
+                            <div class="accent-select" data-color="lime"
+                                style="background: linear-gradient(135deg, #84cc16, #a3e635); width: 60px; height: 60px; border-radius: var(--radius-md); cursor: pointer; border: 3px solid transparent; transition: all 0.2s;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label
+                            style="display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+                            <span>UI Motion & Animations</span>
+                            <input type="checkbox" id="motion-toggle" style="width: auto; cursor: pointer;">
+                        </label>
+                        <p style="font-size: 0.875rem; color: var(--text-tertiary); margin-top: 0.5rem;">
+                            Enable smooth transitions and micro-animations
+                        </p>
+                    </div>
+                </div>
+
+                <!-- AI PREFERENCES SECTION -->
+                <div class="glass-card mb-lg fade-in" style="animation-delay: 0.1s;">
+                    <h2 class="mb-lg">🤖 AI Preferences</h2>
+
+                    <div class="form-group">
+                        <label for="explanation-style">Explanation Style</label>
+                        <select id="explanation-style">
+                            <option value="simple">Simple - Easy to understand</option>
+                            <option value="balanced">Balanced - Mix of detail and clarity</option>
+                            <option value="detailed">Detailed - Comprehensive explanations</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="response-depth">Response Depth</label>
+                        <select id="response-depth">
+                            <option value="short">Short - Quick answers</option>
+                            <option value="normal">Normal - Standard responses</option>
+                            <option value="deep">Deep - In-depth analysis</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tutor-personality">AI Tutor Personality</label>
+                        <select id="tutor-personality">
+                            <option value="friendly">Friendly - Warm and encouraging</option>
+                            <option value="professional">Professional - Formal and precise</option>
+                            <option value="coach">Coach - Motivating and challenging</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="saveAIPreferences()">
+                        Save AI Preferences
+                    </button>
+                </div>
+
+                <!-- ACCOUNT & SECURITY SECTION -->
+                <div class="glass-card mb-lg fade-in" style="animation-delay: 0.2s;">
+                    <h2 class="mb-lg">🔒 Account & Security</h2>
+
+                    <div class="form-group">
+                        <label for="current-password">Change Password</label>
+                        <input type="password" id="current-password" placeholder="Current password">
+                    </div>
+
+                    <div class="form-group">
+                        <input type="password" id="new-password" placeholder="New password">
+                    </div>
+
+                    <div class="form-group">
+                        <input type="password" id="confirm-password" placeholder="Confirm new password">
+                    </div>
+
+                    <button class="btn btn-secondary mb-md" onclick="changePassword()">
+                        Update Password
+                    </button>
+
+                    <hr style="border: none; border-top: 1px solid var(--glass-border); margin: 2rem 0;">
+
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn btn-ghost" onclick="logout()">
+                            Logout
+                        </button>
+                        <button class="btn btn-ghost" style="border-color: var(--error); color: var(--error);"
+                            onclick="deleteAccount()">
+                            Delete Account
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PRIVACY & DATA SECTION -->
+                <div class="glass-card fade-in" style="animation-delay: 0.3s;">
+                    <h2 class="mb-lg">🛡️ Privacy & Data</h2>
+
+                    <div class="form-group">
+                        <label
+                            style="display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+                            <span>Learning Personalization</span>
+                            <input type="checkbox" id="personalization-toggle" style="width: auto; cursor: pointer;">
+                        </label>
+                        <p style="font-size: 0.875rem; color: var(--text-tertiary); margin-top: 0.5rem;">
+                            Allow AXIS to personalize your learning experience based on your activity
+                        </p>
+                    </div>
+
+                    <hr style="border: none; border-top: 1px solid var(--glass-border); margin: 2rem 0;">
+
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn btn-secondary" onclick="clearHistory()">
+                            Clear Learning History
+                        </button>
+                        <button class="btn btn-secondary" onclick="downloadData()">
+                            Download My Data
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Floating Menu -->
+    <div id="floating-menu"></div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script>
+        let selectedAccent = 'cyan';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = dataStore.getUser();
+            const settings = dataStore.getData().settings;
+
+            // Load current settings
+            selectedAccent = user.accentColor;
+
+            // Set AI preferences
+            if (user.aiPreferences) {
+                document.getElementById('explanation-style').value = user.aiPreferences.explanationStyle;
+                document.getElementById('response-depth').value = user.aiPreferences.responseDepth;
+                document.getElementById('tutor-personality').value = user.aiPreferences.tutorPersonality;
+            }
+
+            // Set toggles
+            document.getElementById('motion-toggle').checked = settings.motionEnabled;
+            document.getElementById('personalization-toggle').checked = settings.personalizationEnabled;
+
+            // Update UI
+            updateThemeButtons();
+            updateAccentButtons();
+        });
+
+        // Theme selection
+        document.querySelectorAll('.theme-select').forEach(btn => {
+            btn.addEventListener('click', () => {
+                themeManager.setTheme(btn.dataset.theme);
+                updateThemeButtons();
+            });
+        });
+
+        function updateThemeButtons() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            document.querySelectorAll('.theme-select').forEach(btn => {
+                if (btn.dataset.theme === currentTheme) {
+                    btn.classList.remove('btn-secondary');
+                    btn.classList.add('btn-primary');
+                } else {
+                    btn.classList.remove('btn-primary');
+                    btn.classList.add('btn-secondary');
+                }
+            });
+        }
+
+        // Accent color selection
+        document.querySelectorAll('.accent-select').forEach(option => {
+            option.addEventListener('click', () => {
+                selectedAccent = option.dataset.color;
+                themeManager.setAccentColor(selectedAccent);
+                updateAccentButtons();
+            });
+        });
+
+        function updateAccentButtons() {
+            document.querySelectorAll('.accent-select').forEach(option => {
+                if (option.dataset.color === selectedAccent) {
+                    option.style.borderColor = 'var(--accent-active)';
+                    option.style.transform = 'scale(1.1)';
+                    option.style.boxShadow = '0 0 20px var(--glow-active)';
+                } else {
+                    option.style.borderColor = 'transparent';
+                    option.style.transform = 'scale(1)';
+                    option.style.boxShadow = 'none';
+                }
+            });
+        }
+
+        // Motion toggle
+        document.getElementById('motion-toggle').addEventListener('change', (e) => {
+            const data = dataStore.getData();
+            data.settings.motionEnabled = e.target.checked;
+            dataStore.saveData(data);
+
+            if (!e.target.checked) {
+                document.documentElement.style.setProperty('--transition-fast', '0ms');
+                document.documentElement.style.setProperty('--transition-base', '0ms');
+                document.documentElement.style.setProperty('--transition-slow', '0ms');
+            } else {
+                document.documentElement.style.setProperty('--transition-fast', '150ms ease');
+                document.documentElement.style.setProperty('--transition-base', '250ms ease');
+                document.documentElement.style.setProperty('--transition-slow', '400ms ease');
+            }
+
+            showSuccess('Motion settings updated');
+        });
+
+        // Personalization toggle
+        document.getElementById('personalization-toggle').addEventListener('change', (e) => {
+            const data = dataStore.getData();
+            data.settings.personalizationEnabled = e.target.checked;
+            dataStore.saveData(data);
+            showSuccess('Personalization settings updated');
+        });
+
+        // Save AI preferences
+        function saveAIPreferences() {
+            const aiPreferences = {
+                explanationStyle: document.getElementById('explanation-style').value,
+                responseDepth: document.getElementById('response-depth').value,
+                tutorPersonality: document.getElementById('tutor-personality').value
+            };
+
+            dataStore.updateUser({ aiPreferences });
+            showSuccess('AI preferences saved successfully!');
+        }
+
+        // Change password
+        function changePassword() {
+            const current = document.getElementById('current-password').value;
+            const newPass = document.getElementById('new-password').value;
+            const confirm = document.getElementById('confirm-password').value;
+
+            if (!current || !newPass || !confirm) {
+                alert('Please fill in all password fields');
+                return;
+            }
+
+            if (newPass !== confirm) {
+                alert('New passwords do not match');
+                return;
+            }
+
+            // Simulate password change
+            showSuccess('Password updated successfully!');
+            document.getElementById('current-password').value = '';
+            document.getElementById('new-password').value = '';
+            document.getElementById('confirm-password').value = '';
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                dataStore.updateUser({ lastLogin: new Date().toISOString() });
+                showSuccess('Logged out successfully!');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            }
+        }
+
+        // Delete account
+        function deleteAccount() {
+            showModal(
+                'Delete Account',
+                'Are you sure you want to delete your account? This action cannot be undone and all your data will be permanently deleted.',
+                () => {
+                    // Clear all data
+                    localStorage.removeItem('axis_data');
+                    showSuccess('Account deleted successfully');
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 2000);
+                }
+            );
+        }
+
+        // Clear history
+        function clearHistory() {
+            if (confirm('Are you sure you want to clear your learning history?')) {
+                dataStore.clearHistory();
+                showSuccess('Learning history cleared successfully!');
+            }
+        }
+
+        // Download data
+        function downloadData() {
+            const data = dataStore.exportData();
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'axis-data-export.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showSuccess('Data downloaded successfully!');
+        }
+    </script>
+</body>
+
+</html>

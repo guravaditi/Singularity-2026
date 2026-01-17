@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Games - AXIS</title>
+    <meta name="description" content="Make learning fun with interactive games">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .game-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            text-align: center;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px var(--glow-active);
+            border-color: var(--accent-active);
+        }
+
+        .quiz-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quiz-question {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .quiz-option {
+            padding: 1.25rem;
+            background: var(--glass-bg);
+            border: 2px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            text-align: left;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--accent-active);
+            transform: translateX(8px);
+        }
+
+        .quiz-option.correct {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .quiz-option.incorrect {
+            border-color: var(--error);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <div id="navigation"></div>
+
+    <!-- Main Content -->
+    <main class="page">
+        <div class="container">
+
+            <!-- Game Selection -->
+            <div id="game-selection">
+                <div class="text-center mb-xl fade-in">
+                    <h1 class="mb-sm">🎮 Learning Games</h1>
+                    <p class="text-secondary" style="font-size: 1.125rem;">
+                        Make learning fun with interactive challenges
+                    </p>
+                </div>
+
+                <div class="game-grid">
+                    <div class="game-card fade-in" onclick="startQuiz()">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">🧠</div>
+                        <h3 class="mb-sm">Quick Quiz</h3>
+                        <p class="text-secondary">Test your knowledge with rapid-fire questions</p>
+                    </div>
+
+                    <div class="game-card fade-in" style="animation-delay: 0.1s;" onclick="comingSoon('Memory Match')">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">🃏</div>
+                        <h3 class="mb-sm">Memory Match</h3>
+                        <p class="text-secondary">Match concepts with their definitions</p>
+                    </div>
+
+                    <div class="game-card fade-in" style="animation-delay: 0.2s;" onclick="comingSoon('Word Puzzle')">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">🧩</div>
+                        <h3 class="mb-sm">Word Puzzle</h3>
+                        <p class="text-secondary">Solve crosswords and word searches</p>
+                    </div>
+
+                    <div class="game-card fade-in" style="animation-delay: 0.3s;"
+                        onclick="comingSoon('Speed Challenge')">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">⚡</div>
+                        <h3 class="mb-sm">Speed Challenge</h3>
+                        <p class="text-secondary">Race against time to answer questions</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Game -->
+            <div id="quiz-game" class="hidden">
+                <div class="quiz-container">
+
+                    <div class="glass-card fade-in">
+                        <div class="text-center mb-lg">
+                            <h2>🧠 Quick Quiz</h2>
+                            <p class="text-secondary">Question <span id="question-number">1</span> of 5</p>
+                        </div>
+
+                        <div class="quiz-question" id="quiz-question">
+                            Loading question...
+                        </div>
+
+                        <div class="quiz-options" id="quiz-options">
+                            <!-- Options will be inserted here -->
+                        </div>
+
+                        <div class="text-center mt-lg">
+                            <p class="text-secondary">Score: <span id="quiz-score" class="text-gradient"
+                                    style="font-weight: 700; font-size: 1.25rem;">0</span></p>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-lg">
+                        <button class="btn btn-secondary" onclick="exitQuiz()">Exit Quiz</button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Quiz Results -->
+            <div id="quiz-results" class="hidden">
+                <div class="quiz-container">
+                    <div class="glass-card text-center fade-in">
+                        <div style="font-size: 5rem; margin-bottom: 1rem;">🎉</div>
+                        <h2 class="mb-md">Quiz Complete!</h2>
+                        <div class="score-display text-gradient" id="final-score">0/5</div>
+                        <p class="text-secondary mb-xl">Great job! Keep learning and improving!</p>
+                        <div style="display: flex; gap: 1rem; justify-content: center;">
+                            <button class="btn btn-primary" onclick="startQuiz()">Play Again</button>
+                            <button class="btn btn-secondary" onclick="backToGames()">Back to Games</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Floating Menu -->
+    <div id="floating-menu"></div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script>
+        const quizQuestions = [
+            {
+                question: "What does AI stand for?",
+                options: ["Artificial Intelligence", "Automated Information", "Advanced Integration", "Algorithmic Interface"],
+                correct: 0
+            },
+            {
+                question: "Which programming language is most commonly used for AI?",
+                options: ["Java", "C++", "Python", "JavaScript"],
+                correct: 2
+            },
+            {
+                question: "What is the main goal of supervised learning?",
+                options: ["Find patterns in unlabeled data", "Learn from labeled examples", "Maximize rewards", "Generate new data"],
+                correct: 1
+            },
+            {
+                question: "What is a dataset in machine learning?",
+                options: ["A collection of algorithms", "A collection of data used for training", "A type of neural network", "A programming framework"],
+                correct: 1
+            },
+            {
+                question: "What is overfitting in machine learning?",
+                options: ["Model performs well on all data", "Model memorizes training data too well", "Model is too simple", "Model trains too fast"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function startQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+
+            document.getElementById('game-selection').classList.add('hidden');
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-game').classList.remove('hidden');
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            answered = false;
+            const question = quizQuestions[currentQuestion];
+
+            document.getElementById('question-number').textContent = currentQuestion + 1;
+            document.getElementById('quiz-question').textContent = question.question;
+            document.getElementById('quiz-score').textContent = score;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'quiz-option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+        }
+
+        function selectAnswer(selected) {
+            if (answered) return;
+            answered = true;
+
+            const question = quizQuestions[currentQuestion];
+            const options = document.querySelectorAll('.quiz-option');
+
+            if (selected === question.correct) {
+                options[selected].classList.add('correct');
+                score++;
+                document.getElementById('quiz-score').textContent = score;
+            } else {
+                options[selected].classList.add('incorrect');
+                options[question.correct].classList.add('correct');
+            }
+
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < quizQuestions.length) {
+                    loadQuestion();
+                } else {
+                    showResults();
+                }
+            }, 1500);
+        }
+
+        function showResults() {
+            document.getElementById('quiz-game').classList.add('hidden');
+            document.getElementById('quiz-results').classList.remove('hidden');
+            document.getElementById('final-score').textContent = `${score}/${quizQuestions.length}`;
+
+            // Update user progress
+            const user = dataStore.getUser();
+            dataStore.updateProgress({
+                gamesPlayed: user.progress.gamesPlayed + 1
+            });
+
+            // Show celebration
+            if (score === quizQuestions.length) {
+                showSuccess('Perfect score! You\'re a genius! 🎉');
+            } else if (score >= quizQuestions.length * 0.6) {
+                showSuccess('Great job! Keep it up! 👏');
+            }
+        }
+
+        function exitQuiz() {
+            if (confirm('Are you sure you want to exit the quiz?')) {
+                backToGames();
+            }
+        }
+
+        function backToGames() {
+            document.getElementById('quiz-game').classList.add('hidden');
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('game-selection').classList.remove('hidden');
+        }
+
+        function comingSoon(gameName) {
+            showSuccess(`${gameName} coming soon! Stay tuned! 🚀`);
+        }
+    </script>
+</body>
+
+</html>

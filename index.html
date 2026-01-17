@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AXIS - AI-Powered Learning Platform</title>
+  <meta name="description" content="AXIS - Next-generation AI-powered learning platform focused on intelligent discovery, deep understanding, and personalized education.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <div id="navigation"></div>
+
+  <!-- Main Content -->
+  <main class="page">
+    <div class="container">
+      
+      <!-- Hero Section -->
+      <section class="section text-center fade-in">
+        <h1 id="welcome-heading">Welcome back, Alex</h1>
+        <p style="font-size: 1.25rem; max-width: 700px; margin: 0 auto;" class="mb-xl">
+          Explore knowledge. Learn deeply. Master intelligently with AXIS.
+        </p>
+      </section>
+
+      <!-- Feature Grid -->
+      <section class="section">
+        <div class="grid grid-4">
+          
+          <div class="feature-card fade-in" onclick="navigateTo('ai-tutor.html')">
+            <div class="feature-icon">🤖</div>
+            <h3 class="feature-title">AI Tutor</h3>
+            <p class="feature-description">
+              Get personalized explanations and answers to any learning question with our intelligent AI tutor.
+            </p>
+          </div>
+
+          <div class="feature-card fade-in" onclick="navigateTo('flashcards.html')" style="animation-delay: 0.1s;">
+            <div class="feature-icon">🎴</div>
+            <h3 class="feature-title">Flashcards</h3>
+            <p class="feature-description">
+              Generate smart flashcards from any topic and master concepts through spaced repetition.
+            </p>
+          </div>
+
+          <div class="feature-card fade-in" onclick="navigateTo('games.html')" style="animation-delay: 0.2s;">
+            <div class="feature-icon">🎮</div>
+            <h3 class="feature-title">Learning Games</h3>
+            <p class="feature-description">
+              Make learning fun with interactive quizzes, challenges, and gamified experiences.
+            </p>
+          </div>
+
+          <div class="feature-card fade-in" onclick="navigateTo('deep-search.html')" style="animation-delay: 0.3s;">
+            <div class="feature-icon">🔍</div>
+            <h3 class="feature-title">Deep Search</h3>
+            <p class="feature-description">
+              Explore topics in depth with AI-powered research and knowledge graph visualization.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Data Widgets -->
+      <section class="section">
+        <div class="grid grid-3">
+          
+          <!-- Progress Ring -->
+          <div class="glass-card text-center fade-in">
+            <h3 class="mb-md">Learning Progress</h3>
+            <div class="progress-ring">
+              <svg width="150" height="150">
+                <defs>
+                  <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#0ea5e9;stop-opacity:1" />
+                  </linearGradient>
+                </defs>
+                <circle class="bg-circle" cx="75" cy="75" r="70"></circle>
+                <circle class="progress-circle" cx="75" cy="75" r="70"></circle>
+              </svg>
+              <div class="progress-text">0%</div>
+            </div>
+            <p class="mt-md text-secondary">Overall completion</p>
+          </div>
+
+          <!-- Learning Streak -->
+          <div class="glass-card text-center fade-in" style="animation-delay: 0.1s;">
+            <h3 class="mb-md">Learning Streak</h3>
+            <div style="font-size: 4rem; margin: 1rem 0;">🔥</div>
+            <div style="font-size: 3rem; font-weight: 700;" class="text-gradient" id="streak-count">7</div>
+            <p class="mt-sm text-secondary">Days in a row</p>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="glass-card fade-in" style="animation-delay: 0.2s;">
+            <h3 class="mb-md">Recent Activity</h3>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <span style="font-size: 1.5rem;">🎴</span>
+                <div>
+                  <div style="font-weight: 600; font-size: 0.875rem;">Flashcards</div>
+                  <div style="font-size: 0.75rem; color: var(--text-tertiary);" id="flashcards-count">47 completed</div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <span style="font-size: 1.5rem;">🎮</span>
+                <div>
+                  <div style="font-weight: 600; font-size: 0.875rem;">Games</div>
+                  <div style="font-size: 0.75rem; color: var(--text-tertiary);" id="games-count">12 played</div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <span style="font-size: 1.5rem;">🔍</span>
+                <div>
+                  <div style="font-weight: 600; font-size: 0.875rem;">Deep Search</div>
+                  <div style="font-size: 0.75rem; color: var(--text-tertiary);" id="searches-count">23 searches</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="section text-center fade-in">
+        <button class="btn btn-primary" style="font-size: 1.25rem; padding: 1.25rem 3rem;" onclick="navigateTo('ai-tutor.html')">
+          Start Learning
+        </button>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Floating Menu -->
+  <div id="floating-menu"></div>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script>
+    // Update dashboard with user data
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = dataStore.getUser();
+      
+      // Update welcome message
+      document.getElementById('welcome-heading').textContent = `Welcome back, ${user.name}`;
+      
+      // Update progress data
+      if (user.progress) {
+        document.getElementById('streak-count').textContent = user.progress.learningStreak;
+        document.getElementById('flashcards-count').textContent = `${user.progress.flashcardsCompleted} completed`;
+        document.getElementById('games-count').textContent = `${user.progress.gamesPlayed} played`;
+        document.getElementById('searches-count').textContent = `${user.progress.deepSearches} searches`;
+        
+        // Animate progress ring
+        setTimeout(() => {
+          updateProgressRing(user.progress.totalProgress);
+        }, 500);
+      }
+    });
+  </script>
+</body>
+</html>

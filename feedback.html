@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - AXIS</title>
+    <meta name="description" content="Help improve AXIS with your feedback">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <div id="navigation"></div>
+
+    <!-- Main Content -->
+    <main class="page">
+        <div class="container">
+
+            <div style="max-width: 600px; margin: 0 auto;">
+
+                <!-- Feedback Card -->
+                <div class="glass-card fade-in">
+                    <div class="text-center mb-xl">
+                        <h1 class="mb-sm">Help Improve AXIS</h1>
+                        <p class="text-secondary" style="font-size: 1.125rem;">
+                            Your feedback helps us shape the future of intelligent learning
+                        </p>
+                    </div>
+
+                    <form id="feedback-form">
+
+                        <!-- Star Rating -->
+                        <div class="form-group">
+                            <label>How would you rate your experience?</label>
+                            <div id="star-rating" class="star-rating"
+                                style="justify-content: center; margin-top: 1rem;"></div>
+                        </div>
+
+                        <!-- Feedback Type -->
+                        <div class="form-group">
+                            <label for="feedback-type">Feedback Type</label>
+                            <select id="feedback-type" name="type" required>
+                                <option value="">Select a type...</option>
+                                <option value="bug">🐛 Bug Report</option>
+                                <option value="feature">💡 Feature Request</option>
+                                <option value="experience">📚 Learning Experience</option>
+                                <option value="design">🎨 UI / Design</option>
+                            </select>
+                        </div>
+
+                        <!-- Message -->
+                        <div class="form-group">
+                            <label for="message">Your Feedback</label>
+                            <textarea id="message" name="message" placeholder="Tell us what you think..."
+                                required></textarea>
+                        </div>
+
+                        <!-- File Upload (Optional) -->
+                        <div class="form-group">
+                            <label for="attachment">Attachment (Optional)</label>
+                            <input type="file" id="attachment" name="attachment" accept="image/*,.pdf"
+                                style="padding: 0.5rem;">
+                            <p style="font-size: 0.875rem; color: var(--text-tertiary); margin-top: 0.5rem;">
+                                Upload a screenshot or document (max 5MB)
+                            </p>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-primary"
+                            style="width: 100%; font-size: 1.125rem; margin-top: 1rem;">
+                            Send Feedback
+                        </button>
+
+                    </form>
+                </div>
+
+                <!-- Success Message (Hidden) -->
+                <div id="success-message" class="glass-card text-center fade-in"
+                    style="display: none; margin-top: 2rem;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">✅</div>
+                    <h2 class="mb-sm">Thank You!</h2>
+                    <p class="text-secondary mb-lg">
+                        Your feedback has been submitted successfully. We appreciate your input!
+                    </p>
+                    <button class="btn btn-secondary" onclick="resetFeedbackForm()">
+                        Submit Another Feedback
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Floating Menu -->
+    <div id="floating-menu"></div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script>
+        let starRatingController;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize star rating
+            starRatingController = initStarRating('star-rating');
+        });
+
+        // Form submission
+        document.getElementById('feedback-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const rating = starRatingController.getRating();
+
+            if (rating === 0) {
+                alert('Please select a rating');
+                return;
+            }
+
+            const formData = new FormData(e.target);
+            const type = formData.get('type');
+            const message = formData.get('message');
+            const attachment = formData.get('attachment');
+
+            // Show loading
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            showLoading(submitBtn);
+
+            // Simulate API call
+            await new Promise(resolve => setTimeout(resolve, 1500));
+
+            // Save feedback
+            const feedback = {
+                rating,
+                type,
+                message,
+                attachmentUrl: attachment && attachment.name ? attachment.name : null
+            };
+
+            dataStore.addFeedback(feedback);
+
+            // Hide loading
+            hideLoading(submitBtn, originalText);
+
+            // Show success message with animation
+            document.getElementById('feedback-form').parentElement.style.display = 'none';
+            const successMsg = document.getElementById('success-message');
+            successMsg.style.display = 'block';
+
+            // Animate checkmark
+            setTimeout(() => {
+                successMsg.querySelector('div').style.animation = 'pulse 0.5s ease';
+            }, 100);
+        });
+
+        function resetFeedbackForm() {
+            // Reset form
+            document.getElementById('feedback-form').reset();
+            starRatingController.setRating(0);
+
+            // Show form, hide success
+            document.getElementById('feedback-form').parentElement.style.display = 'block';
+            document.getElementById('success-message').style.display = 'none';
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Add pulse animation
+        const style = document.createElement('style');
+        style.textContent = `
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+      }
+    `;
+        document.head.appendChild(style);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards - AXIS</title>
+    <meta name="description" content="Master concepts with AI-generated flashcards">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .flashcard {
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+            margin: 0 auto;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+            text-align: center;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .flashcard-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(14, 165, 233, 0.1));
+        }
+
+        .flashcard-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--glass-bg);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--glow-active);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <div id="navigation"></div>
+
+    <!-- Main Content -->
+    <main class="page">
+        <div class="container">
+
+            <div style="max-width: 800px; margin: 0 auto;">
+
+                <div class="text-center mb-xl fade-in">
+                    <h1 class="mb-sm">🎴 Flashcards</h1>
+                    <p class="text-secondary" style="font-size: 1.125rem;">
+                        Master concepts through spaced repetition
+                    </p>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-bar fade-in">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+                </div>
+
+                <!-- Card Counter -->
+                <div class="text-center mb-md fade-in">
+                    <p class="text-secondary">
+                        Card <span id="current-card">1</span> of <span id="total-cards">10</span>
+                    </p>
+                </div>
+
+                <!-- Flashcard -->
+                <div class="flashcard fade-in" id="flashcard" onclick="flipCard()">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-face flashcard-front">
+                            <h2 id="card-question">Click to start learning!</h2>
+                        </div>
+                        <div class="flashcard-face flashcard-back">
+                            <div>
+                                <h3 class="mb-md">Answer:</h3>
+                                <p id="card-answer" style="font-size: 1.125rem; line-height: 1.8;">Click to reveal</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="flashcard-controls fade-in">
+                    <button class="btn btn-secondary" onclick="previousCard()">
+                        ← Previous
+                    </button>
+                    <button class="btn btn-ghost" onclick="flipCard()">
+                        Flip Card
+                    </button>
+                    <button class="btn btn-secondary" onclick="nextCard()">
+                        Next →
+                    </button>
+                </div>
+
+                <!-- Generate New Set -->
+                <div class="text-center mt-xl fade-in">
+                    <button class="btn btn-primary" onclick="generateNewSet()">
+                        Generate New Flashcard Set
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Floating Menu -->
+    <div id="floating-menu"></div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script>
+        const flashcards = [
+            { question: "What is Machine Learning?", answer: "A subset of AI that enables systems to learn and improve from experience without being explicitly programmed." },
+            { question: "What is a Neural Network?", answer: "A computing system inspired by biological neural networks that learns to perform tasks by considering examples." },
+            { question: "What is Deep Learning?", answer: "A subset of machine learning based on artificial neural networks with multiple layers." },
+            { question: "What is Natural Language Processing?", answer: "A branch of AI that helps computers understand, interpret, and manipulate human language." },
+            { question: "What is Computer Vision?", answer: "A field of AI that trains computers to interpret and understand the visual world." },
+            { question: "What is Reinforcement Learning?", answer: "A type of machine learning where an agent learns to make decisions by performing actions and receiving rewards." },
+            { question: "What is Supervised Learning?", answer: "A machine learning approach where the model is trained on labeled data." },
+            { question: "What is Unsupervised Learning?", answer: "A machine learning approach where the model finds patterns in unlabeled data." },
+            { question: "What is a Convolutional Neural Network?", answer: "A deep learning algorithm designed to process structured grid data like images." },
+            { question: "What is Transfer Learning?", answer: "A technique where a model developed for one task is reused as the starting point for a model on a second task." }
+        ];
+
+        let currentCardIndex = 0;
+        let isFlipped = false;
+
+        function loadCard() {
+            const card = flashcards[currentCardIndex];
+            document.getElementById('card-question').textContent = card.question;
+            document.getElementById('card-answer').textContent = card.answer;
+            document.getElementById('current-card').textContent = currentCardIndex + 1;
+            document.getElementById('total-cards').textContent = flashcards.length;
+
+            // Update progress
+            const progress = ((currentCardIndex + 1) / flashcards.length) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+
+            // Reset flip
+            if (isFlipped) {
+                flipCard();
+            }
+        }
+
+        function flipCard() {
+            const flashcard = document.getElementById('flashcard');
+            flashcard.classList.toggle('flipped');
+            isFlipped = !isFlipped;
+        }
+
+        function nextCard() {
+            if (currentCardIndex < flashcards.length - 1) {
+                currentCardIndex++;
+                loadCard();
+
+                // Update progress
+                const user = dataStore.getUser();
+                dataStore.updateProgress({
+                    flashcardsCompleted: user.progress.flashcardsCompleted + 1
+                });
+            } else {
+                showSuccess('Congratulations! You completed all flashcards!');
+            }
+        }
+
+        function previousCard() {
+            if (currentCardIndex > 0) {
+                currentCardIndex--;
+                loadCard();
+            }
+        }
+
+        function generateNewSet() {
+            currentCardIndex = 0;
+            loadCard();
+            showSuccess('New flashcard set generated!');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCard();
+        });
+    </script>
+</body>
+
+</html>
